@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #06b6d4; /* cyan-500 */
+}
+
+@layer base {
+  html:not(:has(body.hide-custom-scrollbar)) {
+    scroll-behavior: smooth;
+    /* Cross-browser scrollbar styling (Firefox) */
+    scrollbar-width: thin;
+    scrollbar-color: #8b5cf6 transparent; /* Purple thumb, transparent track */
+  }
+
+  body {
+    @apply bg-[#05070a] text-gray-100 antialiased selection:bg-purple-500/30;
+  }
+
+  /* Custom Webkit Scrollbar (Chrome/Safari/Edge) */
+  body:not(.hide-custom-scrollbar) ::-webkit-scrollbar {
+    width: 12px; /* slightly wider to account for border */
+    height: 12px;
+  }
+
+  body:not(.hide-custom-scrollbar) ::-webkit-scrollbar-track {
+    background: rgba(10, 10, 20, 0.4);
+    border-radius: 10px;
+  }
+
+  body:not(.hide-custom-scrollbar) ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #8b5cf6 0%, #3b82f6 100%); /* Purple to Blue */
+    border-radius: 10px;
+    border: 3px solid #05070a; /* Matches body background to look like padding */
+    background-clip: padding-box;
+  }
+
+  body:not(.hide-custom-scrollbar) ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #a78bfa 0%, #60a5fa 100%); /* Lighter on hover */
+    border: 3px solid #05070a;
+    background-clip: padding-box;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .glass-panel {
+    @apply bg-gray-900/40 backdrop-blur-xl border border-white/5;
+  }
+}
+
